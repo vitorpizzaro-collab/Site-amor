@@ -1,0 +1,189 @@
+index.html
+style.css
+script.js
+
+alianca.mp3
+exagerado.mp3
+perfect.mp3
+photograph.mp3
+
+foto1.jpg
+foto2.jpg
+foto3.jpg
+foto4.jpg<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nossa Playlist</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+<h1>🎧 Nossa Playlist</h1>
+
+<div class="album">
+<img src="foto1.jpg">
+<h2>Vittor ❤️ Nathalia</h2>
+<p>Desde 13/09/2025</p>
+</div>
+
+<div class="player">
+<audio id="player"></audio>
+
+<div class="song">
+<img src="foto2.jpg">
+<div>
+<p>Aliança</p>
+<button onclick="play('alianca.mp3')">▶</button>
+</div>
+</div>
+
+<div class="song">
+<img src="foto3.jpg">
+<div>
+<p>Exagerado</p>
+<button onclick="play('exagerado.mp3')">▶</button>
+</div>
+</div>
+
+<div class="song">
+<img src="foto4.jpg">
+<div>
+<p>Perfect</p>
+<button onclick="play('perfect.mp3')">▶</button>
+</div>
+</div>
+
+</div>
+
+<div class="message">
+
+<h3>💌 Para você</h3>
+
+<p>
+Feliz Dia das Mulheres, meu amor ❤️
+
+Espero que o seu dia seja incrível.
+Mesmo com nossas brigas e nossas brincadeiras,
+tudo que eu sinto por você é amor.
+
+Obrigado por ser essa mulher incrível.
+
+Eu te amo muito 💖
+</p>
+
+</div>
+
+<div class="tempo">
+
+<h3>⏳ Nosso tempo juntos</h3>
+
+<p id="contador"></p>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>body{
+margin:0;
+font-family:Arial;
+background:#121212;
+color:white;
+display:flex;
+justify-content:center;
+}
+
+.app{
+width:360px;
+padding:20px;
+}
+
+h1{
+color:#1db954;
+}
+
+.album{
+text-align:center;
+}
+
+.album img{
+width:250px;
+border-radius:20px;
+}
+
+.player{
+margin-top:20px;
+}
+
+.song{
+display:flex;
+align-items:center;
+margin-top:15px;
+background:#1e1e1e;
+padding:10px;
+border-radius:10px;
+}
+
+.song img{
+width:50px;
+height:50px;
+border-radius:5px;
+margin-right:10px;
+}
+
+button{
+background:#1db954;
+border:none;
+padding:8px 15px;
+border-radius:20px;
+color:white;
+}
+
+.message{
+margin-top:25px;
+background:#1e1e1e;
+padding:15px;
+border-radius:15px;
+}
+
+.tempo{
+margin-top:25px;
+background:#1e1e1e;
+padding:15px;
+border-radius:15px;
+}function play(song){
+
+const player = document.getElementById("player")
+
+player.src = song
+
+player.play()
+
+}
+
+const inicio = new Date("2025-09-13")
+
+function atualizar(){
+
+const agora = new Date()
+
+const diff = agora - inicio
+
+const dias = Math.floor(diff/(1000*60*60*24))
+const horas = Math.floor(diff/(1000*60*60))%24
+const minutos = Math.floor(diff/(1000*60))%60
+
+document.getElementById("contador").innerHTML =
+dias + " dias " + horas + " horas " + minutos + " minutos ❤️"
+
+}
+
+setInterval(atualizar,1000)
